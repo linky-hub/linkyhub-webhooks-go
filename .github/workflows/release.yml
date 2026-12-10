@@ -1,0 +1,23 @@
+name: Release
+# Go modules are served from git tags. Push a tag like v0.1.0; this job tests it,
+# opens a GitHub release and asks proxy.golang.org to index it so pkg.go.dev shows it.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go test ./...
+      - name: Check tag matches Version
+        run: grep -q "const Version = \"${GITHUB_REF_NAME#v}\"" webhooks.go
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: curl -fsS "https://proxy.golang.org/github.com/linky-hub/linkyhub-webhooks-go/@v/$GITHUB_REF_NAME.info"
