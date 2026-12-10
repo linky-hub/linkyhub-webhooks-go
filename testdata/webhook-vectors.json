@@ -1,0 +1,123 @@
+{
+  "secret": "whsec_bGlua3lodWItdGVzdC12ZWN0b3Itc2VjcmV0LTMyYiE=",
+  "tolerance_seconds": 300,
+  "cases": [
+    {
+      "name": "valid",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115200,
+      "valid": true
+    },
+    {
+      "name": "valid within tolerance (299s late)",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115499,
+      "valid": true
+    },
+    {
+      "name": "valid within tolerance (299s early)",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764114901,
+      "valid": true
+    },
+    {
+      "name": "rotation: old signature first, current second",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,YHo/4fR4hZYU7x9+gp9WYwAHnq2Y+rA3hx8nAr1Gess= v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115200,
+      "valid": true
+    },
+    {
+      "name": "rotation: current first, unknown version ignored",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v2,abc v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115200,
+      "valid": true
+    },
+    {
+      "name": "signed by another secret",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,YHo/4fR4hZYU7x9+gp9WYwAHnq2Y+rA3hx8nAr1Gess=",
+      "now": 1764115200,
+      "valid": false
+    },
+    {
+      "name": "body tampered",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2501,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115200,
+      "valid": false
+    },
+    {
+      "name": "id tampered",
+      "id": "evt_other",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115200,
+      "valid": false
+    },
+    {
+      "name": "timestamp too old (301s)",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115501,
+      "valid": false
+    },
+    {
+      "name": "timestamp too new (301s)",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764114899,
+      "valid": false
+    },
+    {
+      "name": "timestamp not a number",
+      "id": "evt_2Zq8",
+      "timestamp": "abc",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "v1,hE9czteug/Ag60sU0D+/mZHjUmSb1IUAkKyMArxLcf0=",
+      "now": 1764115200,
+      "valid": false
+    },
+    {
+      "name": "missing signature",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "",
+      "now": 1764115200,
+      "valid": false
+    },
+    {
+      "name": "signature without version",
+      "id": "evt_2Zq8",
+      "timestamp": "1764115200",
+      "body": "{\"id\":\"evt_2Zq8\",\"type\":\"order.paid\",\"timestamp\":1764115200000,\"instance_id\":\"ins_1\",\"actor\":null,\"idempotency_key\":\"idem_1\",\"data\":{\"orderId\":\"ord_1\",\"amountCents\":2500,\"currency\":\"usd\",\"creator\":{\"id\":\"user_1\"}},\"creator\":{\"id\":\"user_1\"}}",
+      "signature": "yFF8ZaV6qHgfxO4ajUhSyuIqtfiPNuKi4bRtyOPRF2Q=",
+      "now": 1764115200,
+      "valid": false
+    }
+  ]
+}
